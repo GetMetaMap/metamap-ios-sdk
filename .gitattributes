@@ -1,8 +1,15 @@
-opencv2.xcframework/**/opencv2 filter=lfs diff=lfs merge=lfs -text
-opencv2.xcframework/ios-arm64/opencv2.framework/opencv2 filter=lfs diff=lfs merge=lfs -text
+# NOTE: Previous LFS filter rules for opencv2.xcframework have been removed.
+# The referenced opencv2 binary is no longer shipped from this repo (its
+# symbols are statically linked inside MetaMapSDK.xcframework), so the LFS
+# rules were dead code. Leaving them in place broke Swift Package Manager
+# resolution in Xcode, which demands a git-lfs binary inside its own
+# toolchain whenever ANY `filter=lfs` rule is present — even if no file
+# actually needs it.
+#
+# Do NOT reintroduce `filter=lfs diff=lfs merge=lfs` entries here unless
+# you are genuinely shipping a file via Git LFS AND are prepared to
+# instruct every SPM customer to install git-lfs into Xcode's toolchain.
 
 *.DS_Store -filter -merge -diff
 opencv2.xcframework/** -filter -merge -diff
 
-*.DS_Store -filter -merge -diff
-opencv2.xcframework/** -filter -merge -diff
