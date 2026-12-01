@@ -4,17 +4,50 @@
 
 ## Xcode configurations
 
-### Install MetaMap SDK using CocoaPods (recommended)
+### Install MetaMap SDK using CocoaPods
 
-Install MetaMap (your App pod file)
-  
+Add MetaMap to your `Podfile`:
+
     pod 'MetaMapSDK'
-    
-Update your pods from the terminal
+
+Update your pods from the terminal:
 
     pod install
 
-### If you're not using CocoaPods (not recommended)
+### Install MetaMap SDK using Swift Package Manager
+
+**In Xcode**
+
+1. File ▸ Add Package Dependencies…
+2. Enter the repository URL:
+
+        https://github.com/GetMetaMap/metamap-ios-sdk.git
+
+3. Choose the version rule (e.g. "Up to Next Major Version" from `3.23.33`).
+4. Add the `MetaMapSDK` library product to your app target.
+
+**In a `Package.swift`**
+
+    dependencies: [
+        .package(
+            url: "https://github.com/GetMetaMap/metamap-ios-sdk.git",
+            from: "3.23.33"
+        )
+    ],
+    targets: [
+        .target(
+            name: "YourApp",
+            dependencies: [
+                .product(name: "MetaMapSDK", package: "metamap-ios-sdk")
+            ]
+        )
+    ]
+
+The `MetaMapSDK` SPM product bundles both `MetaMapSDK.xcframework` and
+`IncdOnboarding.xcframework` automatically — exactly the same set of binaries
+the CocoaPod delivers.
+
+### Install MetaMap SDK manually (not recommended)
 
 Download MetaMap framework from GitHub and add it to your project.
 
@@ -127,12 +160,12 @@ Use the delegate functions below in order to handle the success / failure of eac
         NSLog(@"MetaMap Login Failed");
     }
     
-### Requirements 
-   iOS 12+ 
-   Xcode 12.0  
-   Swift 5.0  
-   For Xcode 10 and below, use [Version 2.3.13](https://github.com/MatiFace/mati-global-id-sdk/releases/tag/2.3.13)  
-   For Xcode 11 and below, use [Version 2.8.0](https://github.com/MatiFace/mati-global-id-sdk/releases/tag/2.8.0)  
+### Requirements
+   iOS 15.6+
+   Xcode 15.0+
+   Swift 5.9+
+   For Xcode 10 and below, use [Version 2.3.13](https://github.com/MatiFace/mati-global-id-sdk/releases/tag/2.3.13)
+   For Xcode 11 and below, use [Version 2.8.0](https://github.com/MatiFace/mati-global-id-sdk/releases/tag/2.8.0)
 
 
 ## MetaMap iOS SDK integration video    
